@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#D9E2F3">
-<title>MASTER Message</title>
+<title>Connect Message</title>
 <style>
 :root{--navy:#002060;--blue:#8FAADC;--pale:#D9E2F3;--in:#DEEBF7;--bd:#2F5597;--cy:#7ACFFF;--glow:#90F5FF;--g:linear-gradient(135deg,#33c4ff,#00e676)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -286,7 +286,7 @@ function sheet(c){
 
 /* ---------- 설정 ---------- */
 function pSettings(){
- app.innerHTML=shell('settings',head('설정')+`<div class="set"><div class="logo big"></div><p class="brand">M A S T E R<br><b>Message</b><br><small>Ver. 1.0</small></p><p class="meta">${esc(me.name)} · @${esc(me.username)}</p>${me.applied?`<p class="meta">적용 중인 설정코드 : <b>${esc(me.applied.code)}</b></p>`:''}<div class="acts"><button id="REN" style="background:var(--blue)">이름 변경</button><button id="DEL" style="background:#f00;color:#fff">계정 탈퇴</button><button id="OUT" style="background:#ffc000">로그아웃</button></div></div><div class="sc"><button class="tb" id="GEN">설정코드 생성</button><button class="tb" id="MYC">설정코드 수정</button><button class="tb" id="APL">설정코드 적용</button>${me.applied?'<button class="tb" id="REL" style="background:#fff3cd">해제</button>':''}</div>`);
+ app.innerHTML=shell('settings',head('설정')+`<div class="set"><div class="logo big"></div><p class="brand">Connect<br><b>Message</b><br><small>Ver. 1.0</small></p><p class="meta">${esc(me.name)} · @${esc(me.username)}</p>${me.applied?`<p class="meta">적용 중인 설정코드 : <b>${esc(me.applied.code)}</b></p>`:''}<div class="acts"><button id="REN" style="background:var(--blue)">이름 변경</button><button id="DEL" style="background:#f00;color:#fff">계정 탈퇴</button><button id="OUT" style="background:#ffc000">로그아웃</button></div></div><div class="sc"><button class="tb" id="GEN">설정코드 생성</button><button class="tb" id="MYC">설정코드 수정</button><button class="tb" id="APL">설정코드 적용</button>${me.applied?'<button class="tb" id="REL" style="background:#fff3cd">해제</button>':''}</div>`);
  $('#OUT').onclick=()=>signOut(auth);
  $('#GEN').onclick=()=>genCode();$('#MYC').onclick=myCodes;$('#APL').onclick=applyCode;$('#REL')&&($('#REL').onclick=relCode);
  $('#REN').onclick=async()=>{const n=(await askText('새 이름',me.name))?.trim();if(!n||n==me.name)return;
